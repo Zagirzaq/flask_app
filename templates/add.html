@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление книги</title>
+</head>
+<body>
+    <h1>➕ Добавить новую книгу</h1>
+    <p><a href="{{ url_for('index') }}">← Назад к списку</a></p>
+
+    <form action="{{ url_for('add_book') }}" method="post">
+        <p>
+            <label for="title">Название книги:</label><br>
+            <input type="text" id="title" name="title" required>
+        </p>
+        <p>
+            <label for="author">Автор:</label><br>
+            <input type="text" id="author" name="author" required>
+        </p>
+        <p>
+            <label for="year">Год издания:</label><br>
+            <input type="number" id="year" name="year" required>
+        </p>
+        <p>
+            <label for="genre">Жанр:</label><br>
+            <input type="text" id="genre" name="genre" required>
+        </p>
+        <p>
+            <button type="submit">Сохранить книгу</button>
+        </p>
+    </form>
+</body>
+</html>

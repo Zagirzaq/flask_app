@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование книги</title>
+</head>
+<body>
+    <h1>✏️ Редактировать книгу #{{ book.id }}</h1>
+    <p><a href="{{ url_for('index') }}">← Назад к списку</a></p>
+
+    <form action="{{ url_for('edit_book', book_id=book.id) }}" method="post">
+        <p>
+            <label for="title">Название книги:</label><br>
+            <input type="text" id="title" name="title" value="{{ book.title }}" required>
+        </p>
+        <p>
+            <label for="author">Автор:</label><br>
+            <input type="text" id="author" name="author" value="{{ book.author }}" required>
+        </p>
+        <p>
+            <label for="year">Год издания:</label><br>
+            <input type="number" id="year" name="year" value="{{ book.year }}" required>
+        </p>
+        <p>
+            <label for="genre">Жанр:</label><br>
+            <input type="text" id="genre" name="genre" value="{{ book.genre }}" required>
+        </p>
+        <p>
+            <button type="submit">Сохранить изменения</button>
+        </p>
+    </form>
+</body>
+</html>
